@@ -21,11 +21,11 @@
   "homepage": "https://github.com/aave-dao/aave-rewards-configuration#readme",
   "dependencies": {
     "@aave-dao/aave-address-book": "^4.47.0",
-    "@bgd-labs/aave-cli": "1.4.8",
-    "@bgd-labs/toolbox": "^0.2.22",
+    "@aave-dao/toolbox": "^0.10.0",
     "@inquirer/prompts": "^8.3.2",
     "@inquirer/testing": "^2.1.13",
     "bignumber.js": "^9.1.2",
+    "chalk": "^4.1.2",
     "commander": "^12.1.0",
     "husky": "^8.0.3",
     "lint-staged": "^15.2.7",

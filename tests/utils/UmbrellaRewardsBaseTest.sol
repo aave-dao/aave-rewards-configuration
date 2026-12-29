@@ -64,9 +64,12 @@ abstract contract UmbrellaRewardsBaseTest is Test {
       if (
         cfg.distributionEnd != EngineFlags.KEEP_CURRENT && currentRewardData.distributionEnd != 0
       ) {
+        uint256 currentEnd = currentRewardData.distributionEnd > block.timestamp
+          ? currentRewardData.distributionEnd
+          : block.timestamp;
         vm.assertLt(
           cfg.distributionEnd,
-          currentRewardData.distributionEnd + 366 days,
+          currentEnd + 366 days,
           'distributionEnd increased by more than 1 year than currently configured'
         );
       }
@@ -279,7 +282,7 @@ abstract contract UmbrellaRewardsBaseTest is Test {
   ) internal {
     string[] memory inputs = new string[](11);
     inputs[0] = 'npx';
-    inputs[1] = '@bgd-labs/cli@^0.0.56';
+    inputs[1] = '@aave-dao/aave-helpers-js@1.6.20';
     inputs[2] = 'seatbelt-report';
     inputs[3] = '--chainId';
     inputs[4] = vm.toString(block.chainid);
